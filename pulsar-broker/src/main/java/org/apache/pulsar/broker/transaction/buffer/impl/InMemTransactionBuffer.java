@@ -257,7 +257,7 @@ class InMemTransactionBuffer implements TransactionBuffer {
     @Override
     public CompletableFuture<Position> appendBufferToTxn(TxnID txnId,
                                                      long sequenceId,
-                                                     ByteBuf buffer, Object context) {
+                                                     ByteBuf buffer) {
         TxnBuffer txnBuffer = getTxnBufferOrCreateIfNotExist(txnId);
 
         CompletableFuture appendFuture = new CompletableFuture();

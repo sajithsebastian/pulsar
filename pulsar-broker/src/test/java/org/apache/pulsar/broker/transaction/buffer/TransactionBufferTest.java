@@ -245,7 +245,7 @@ public class TransactionBufferTest {
             buffer.appendBufferToTxn(
                 txnId,
                 sequenceId,
-                Unpooled.copiedBuffer("message-" + sequenceId, UTF_8), null
+                Unpooled.copiedBuffer("message-" + sequenceId, UTF_8)
             ).join();
         }
     }
