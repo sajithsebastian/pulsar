@@ -81,6 +81,8 @@ public class ProxyConnection extends PulsarHandler {
             new AtomicLong(ThreadLocalRandom.current().nextLong(0, Long.MAX_VALUE / 2));
     private final ProxyService service;
     private final DnsAddressResolverGroup dnsAddressResolverGroup;
+    private static final ConnectionRateCircuitBreaker connectionRateCircuitBreaker =
+            new ConnectionRateCircuitBreaker();
     AuthenticationDataSource authenticationData;
     private State state;
 
@@ -426,6 +428,24 @@ public class ProxyConnection extends PulsarHandler {
         }
 
         try {
+            // Per-appId connection rate circuit breaker — reject bursting apps before auth cost
+            if (connect.hasAuthData() && connect.hasAuthMethodName()
+                    && "oms3.0".equals(connect.getAuthMethodName())) {
+                String authDataStr = new String(connect.getAuthData(), java.nio.charset.StandardCharsets.UTF_8);
+                String[] parts = authDataStr.split(":", 2);
+                if (parts.length >= 1 && !parts[0].isEmpty()) {
+                    String connectAppId = parts[0];
+                    if (!connectionRateCircuitBreaker.allowConnection(connectAppId)) {
+                        LOG.warn("[{}] OmsProxy-ConnectionRateLimited appId={} state={}", remoteAddress, connectAppId,
+                                connectionRateCircuitBreaker.getState(connectAppId));
+                        ctx.writeAndFlush(Commands.newError(-1, ServerError.ServiceNotReady,
+                                "Connection rate limited for " + connectAppId));
+                        ctx.close();
+                        return;
+                    }
+                }
+            }
+
             // init authn
             this.clientConf = createClientConfiguration();
 
