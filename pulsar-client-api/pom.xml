@@ -29,8 +29,8 @@
         <relativePath>..</relativePath>
     </parent>
 
-    <artifactId>pulsar-client-api</artifactId>
-    <name>Pulsar Client :: API</name>
+    <artifactId>pulsar-client-api-oms</artifactId>
+    <name>Pulsar Client :: API (OMS patched)</name>
 
     <dependencies>
         <!--

@@ -29,19 +29,19 @@
     <relativePath>..</relativePath>
   </parent>
 
-  <artifactId>pulsar-client-original</artifactId>
-  <name>Pulsar Client Java Original</name>
+  <artifactId>pulsar-client-original-oms</artifactId>
+  <name>Pulsar Client Java Original (OMS patched)</name>
 
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-client-api</artifactId>
+      <artifactId>pulsar-client-api-oms</artifactId>
       <version>${project.parent.version}</version>
     </dependency>
 
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-common</artifactId>
+      <artifactId>pulsar-common-oms</artifactId>
       <version>${project.parent.version}</version>
     </dependency>
 
@@ -55,7 +55,7 @@
     <dependency>
       <!-- this module only need by the real client, client inside broker no need this module -->
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-client-messagecrypto-bc</artifactId>
+      <artifactId>pulsar-client-messagecrypto-bc-oms</artifactId>
       <version>${project.parent.version}</version>
       <optional>true</optional>
     </dependency>

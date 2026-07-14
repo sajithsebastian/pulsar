@@ -29,13 +29,13 @@
         <relativePath>..</relativePath>
     </parent>
 
-    <artifactId>pulsar-client-admin-api</artifactId>
-    <name>Pulsar Client Admin :: API</name>
+    <artifactId>pulsar-client-admin-api-oms</artifactId>
+    <name>Pulsar Client Admin :: API (OMS patched)</name>
 
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
-            <artifactId>pulsar-client-api</artifactId>
+            <artifactId>pulsar-client-api-oms</artifactId>
             <version>${project.version}</version>
         </dependency>
 

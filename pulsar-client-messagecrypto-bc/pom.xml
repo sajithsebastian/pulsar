@@ -29,14 +29,15 @@
     <relativePath>..</relativePath>
   </parent>
 
-  <artifactId>pulsar-client-messagecrypto-bc</artifactId>
+  <artifactId>pulsar-client-messagecrypto-bc-oms</artifactId>
   <packaging>jar</packaging>
+  <name>Pulsar Client Message Crypto BC (OMS patched)</name>
   <description>Message crypto for End to End encryption with BouncyCastleProvider</description>
 
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-common</artifactId>
+      <artifactId>pulsar-common-oms</artifactId>
       <version>${project.parent.version}</version>
       <scope>provided</scope>
     </dependency>

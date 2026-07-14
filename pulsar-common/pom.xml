@@ -30,20 +30,20 @@
     <relativePath>..</relativePath>
   </parent>
 
-  <artifactId>pulsar-common</artifactId>
-  <name>Pulsar Common</name>
+  <artifactId>pulsar-common-oms</artifactId>
+  <name>Pulsar Common (OMS patched)</name>
   <description>Common libraries needed by client/broker/tools</description>
 
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-client-api</artifactId>
+      <artifactId>pulsar-client-api-oms</artifactId>
       <version>${project.version}</version>
     </dependency>
 
     <dependency>
       <groupId>${project.groupId}</groupId>
-      <artifactId>pulsar-client-admin-api</artifactId>
+      <artifactId>pulsar-client-admin-api-oms</artifactId>
       <version>${project.version}</version>
     </dependency>
 
